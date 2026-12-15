@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>日本山陰・神戶 5日旅遊隨身手冊 (2026/12/21-12/25)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            washi: '#FAF7F2',      // 溫暖奶油和紙底色
+            deepsea: '#1E3A5F',    // 沉穩山陰海藍（標題文字）
+            cobalt: '#EA580C',     // 活力日落橘（主要按鈕與亮點）
+            skysoft: '#FFEDD5',    // 柔和暖橘底
+            pine: '#059669',       // 翡翠綠（已完成狀態）
+            sand: '#E7E0D5',       // 暖沙細邊框
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(180deg, #FFF7ED 0%, #FAF7F2 35%, #F5F2EB 100%);
+      color: #292524;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 隱藏卷軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 暖陽旅遊卡片陰影 */
+    .blue-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E7E0D5;
+      box-shadow: 0 6px 20px -4px rgba(234, 88, 12, 0.08), 0 2px 6px -1px rgba(120, 113, 108, 0.05);
+    }
+    /* 平滑轉場 */
+    .tab-content {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 flex flex-col items-center selection:bg-orange-500 selection:text-white">
+
+  <!-- 頂部活力日落橘漸層 Hero 導覽列 -->
+  <header class="w-full sticky top-0 z-30 bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#D97706] text-white shadow-lg shadow-orange-600/20 overflow-hidden">
+    <!-- 裝飾性半透明圓弧 -->
+    <div class="pointer-events-none absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/15"></div>
+    <div class="pointer-events-none absolute -bottom-12 left-1/3 w-28 h-28 rounded-full bg-amber-200/15"></div>
+
+    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between relative z-10">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-lg font-bold tracking-wide">🇯🇵 山陰・神戶冬日旅</span>
+          <span id="offline-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/20 text-orange-50 border border-white/30 backdrop-blur-xs flex items-center gap-1">
+            <i class="fa-solid fa-database text-[9px] text-amber-200"></i> 本機離線就緒
+          </span>
+        </div>
+        <p class="text-xs text-orange-100 mt-0.5 font-medium">2026/12/21 (一) － 12/25 (五) ・ 5天4夜隨身手冊</p>
+      </div>
+
+      <!-- 匯出 / 匯入離線備份按鈕 -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openBackupModal()" class="px-3 py-2 rounded-2xl bg-white text-[#EA580C] hover:bg-orange-50 active:scale-95 transition text-xs font-bold shadow-sm flex items-center gap-1.5" title="匯出/匯入完整離線備份">
+          <i class="fa-solid fa-file-arrow-down text-[#F97316]"></i>
+          <span>離線備份</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區容器 -->
+  <main class="w-full max-w-2xl px-4 pt-4 flex-1">
+
+    <!-- ==================== 第一頁：重要資訊總覽 (Overview & Vault) ==================== -->
+    <section id="tab-overview" class="tab-content space-y-5">
+
+      <!-- 1. 緊急求助與保險卡片 -->
+      <div class="blue-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+            <span class="w-8 h-8 rounded-xl bg-blue-50 text-cobalt flex items-center justify-center">
+              <i class="fa-solid fa-shield-heart"></i>
+            </span>
+            緊急求助・保險・漫遊
+          </h2>
+          <button onclick="openEditInfoModal()" class="text-xs text-cobalt bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-xl font-bold transition">
+            <i class="fa-solid fa-pen-to-square mr-1"></i>編輯資料
+          </button>
+        </div>
+
+        <!-- 日本緊急電話快速撥號列 -->
+        <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+          <a href="tel:110" class="flex items-center justify-between bg-rose-50/90 border border-rose-200 rounded-2xl p-3 active:scale-98 transition">
+            <div>
+              <div class="text-[11px] text-rose-600 font-semibold">日本報警 (事故/遺失)</div>
+              <div class="text-lg font-bold text-rose-700">110</div>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-xs">
+              <i class="fa-solid fa-phone text-sm"></i>
+            </div>
+          </a>
+          <a href="tel:119" class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-2xl p-3 active:scale-98 transition">
+            <div>
+              <div class="text-[11px] text-amber-700 font-semibold">日本救護車 / 火警</div>
+              <div class="text-lg font-bold text-amber-800">119</div>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-xs">
+              <i class="fa-solid fa-truck-medical text-sm"></i>
+            </div>
+          </a>
+        </div>
+
+        <!-- 保險與漫遊資訊卡 -->
+        <div class="space-y-2.5 text-sm">
+          <div class="bg-washi rounded-2xl p-3.5 border border-sand">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-deepsea"><i class="fa-solid fa-file-shield text-cobalt mr-1.5"></i>富邦產險 國外旅遊綜合險</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold shrink-0">已投保至 12/26</span>
+            </div>
+            <div class="mt-2 space-y-1 text-xs text-stone-600">
+              <div class="flex justify-between items-center">
+                <span>保單號碼：</span>
+                <span id="info-policy-no" class="font-mono font-semibold text-stone-800">尚未填寫（點右上編輯）</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span>海外急難救助：</span>
+                <a id="info-sos-link" href="tel:+886223121195" class="font-mono font-bold text-cobalt underline">+886-2-2312-1195</a>
+              </div>
+              <div id="info-insurance-note" class="text-stone-500 pt-1.5 border-t border-sand mt-1.5 leading-relaxed">
+                備註：含班機延誤4hr快捷理賠、法定傳染病。就醫務必索取「診斷書＋收據正本」。
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-washi rounded-2xl p-3.5 border border-sand">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-deepsea"><i class="fa-solid fa-wifi text-cobalt mr-1.5"></i>台灣大哥大 原號漫遊 5日</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold shrink-0">已預約成功</span>
+            </div>
+            <div class="mt-1.5 text-xs text-stone-600 space-y-1">
+              <div id="info-roaming-time" class="font-medium text-stone-700">效期：2026/12/21 11:00 JP ～ 12/26 12:00 JP</div>
+              <div class="text-stone-500">落地日本後：關閉飛航模式 → 設定 → 連接 → 行動網路 → 開啟「數據漫遊」。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 離線截圖與 QR Code 保管庫 -->
+      <div class="blue-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-bold text-stone-800 flex items-center gap-2 text-base">
+              <span class="w-8 h-8 rounded-xl bg-orange-50 text-cobalt flex items-center justify-center">
+                <i class="fa-solid fa-qrcode"></i>
+              </span>
+              離線截圖與 QR Code 保管庫
+            </h2>
+            <p class="text-xs text-stone-500 mt-1">圖片直接存於手機本機資料庫，無網路也能秒開放大</p>
+          </div>
+          <button onclick="openUploadModal()" class="bg-cobalt hover:bg-orange-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-2xl shadow-sm shadow-orange-500/25 active:scale-95 transition flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-plus"></i> 上傳截圖
+          </button>
+        </div>
+
+        <!-- 截圖分類篩選 -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5 mb-2" id="vault-filter-bar">
+          <button onclick="setVaultFilter('ALL')" data-cat="ALL" class="vault-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-cobalt text-white whitespace-nowrap shadow-xs">全部</button>
+          <button onclick="setVaultFilter('入境海關')" data-cat="入境海關" class="vault-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-washi text-stone-600 hover:bg-orange-50 whitespace-nowrap">入境/VJW</button>
+          <button onclick="setVaultFilter('機票交通')" data-cat="機票交通" class="vault-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-washi text-stone-600 hover:bg-orange-50 whitespace-nowrap">機票/交通</button>
+          <button onclick="setVaultFilter('住宿保險')" data-cat="住宿保險" class="vault-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-washi text-stone-600 hover:bg-orange-50 whitespace-nowrap">住宿/保險</button>
+          <button onclick="setVaultFilter('其他憑證')" data-cat="其他憑證" class="vault-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-washi text-stone-600 hover:bg-orange-50 whitespace-nowrap">其他</button>
+        </div>
+
+        <!-- 截圖網格列表 -->
+        <div id="vault-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+        <div id="vault-empty" class="hidden text-center py-8 bg-washi rounded-2xl border border-dashed border-orange-200">
+          <i class="fa-regular fa-image text-3xl text-orange-300 mb-2"></i>
+          <p class="text-sm font-medium text-stone-600">尚未放入任何截圖</p>
+          <p class="text-xs text-stone-400 mt-1">可上傳 Visit Japan Web QR Code、虎航機票、訂房憑證</p>
+        </div>
+      </div>
+
+      <!-- 3. 常用網址與憑證連結 -->
+      <div class="blue-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-stone-800 flex items-center gap-2 text-base">
+            <span class="w-8 h-8 rounded-xl bg-orange-50 text-cobalt flex items-center justify-center">
+              <i class="fa-solid fa-link"></i>
+            </span>
+            常用網址與查詢連結
+          </h2>
+          <button onclick="openLinkModal()" class="text-xs bg-orange-50 hover:bg-orange-100 text-cobalt px-3 py-2 rounded-xl font-bold active:scale-95 transition flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i> 新增網址
+          </button>
+        </div>
+
+        <div id="links-list" class="space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 4. 許願清單（雲端試算表即時同步） -->
+      <div class="blue-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h2 class="font-bold text-stone-800 flex items-center gap-2 text-base">
+              <span class="w-8 h-8 rounded-xl bg-orange-50 text-cobalt flex items-center justify-center">
+                <i class="fa-solid fa-gift"></i>
+              </span>
+              許願清單（代購登記）
+              <span id="wish-sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
+                雲端同步
+              </span>
+            </h2>
+            <p class="text-xs text-stone-500 mt-1" id="wish-summary">已買到 0 / 0 項・與 Google 試算表即時連線</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="syncWishlistFromCloud(true)" id="wish-refresh-btn" class="text-xs bg-washi hover:bg-orange-50 text-stone-600 border border-sand px-2.5 py-2 rounded-xl font-bold active:scale-95 transition" title="從試算表抓最新資料">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+            <button onclick="copyWishlistText()" class="text-xs bg-orange-50 hover:bg-orange-100 text-cobalt px-3 py-2 rounded-xl font-bold active:scale-95 transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> 複製清單
+            </button>
+          </div>
+        </div>
+
+        <!-- 快速許願表單 -->
+        <form onsubmit="addWishItem(event)" class="bg-washi p-3.5 rounded-2xl border border-sand space-y-2.5 mb-3.5">
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <input type="text" id="wish-person-input" placeholder="許願人 (如:大妹)" required
+                class="w-full bg-white border border-sand rounded-xl px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-orange-500/15" />
+            </div>
+            <div class="col-span-2">
+              <input type="text" id="wish-item-input" placeholder="商品名稱 / 規格 (如: 鳥取二十世紀梨軟糖)" required
+                class="w-full bg-white border border-sand rounded-xl px-2.5 py-2 text-xs focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-orange-500/15" />
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="wish-budget-input" placeholder="數量 / 預算上限 (選填，如: 2盒 / ¥1,500內)"
+              class="flex-1 bg-white border border-sand rounded-xl px-2.5 py-2 text-xs focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-orange-500/15" />
+            <div class="flex gap-2">
+              <label class="flex-1 sm:flex-initial bg-white border border-sand hover:bg-orange-50/50 text-stone-600 rounded-xl px-3 py-2 text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 shrink-0 transition">
+                <i class="fa-regular fa-image text-cobalt"></i>
+                <span id="wish-file-label">附參考圖</span>
+                <input type="file" id="wish-file-input" accept="image/*" onchange="updateWishFileLabel(this)" class="hidden" />
+              </label>
+              <button type="submit" id="wish-submit-btn" class="bg-cobalt hover:bg-orange-700 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm shadow-orange-500/20 active:scale-95 transition shrink-0">
+                + 登記許願
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 許願列表 -->
+        <div id="wishlist-container" class="space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+        <div id="wishlist-empty" class="hidden text-center py-6 bg-washi rounded-2xl border border-dashed border-orange-200">
+          <p class="text-xs text-stone-500">目前試算表還沒有許願紀錄，在上方輸入第一筆吧！</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 第二頁：行前準備清單 (Checklist) ==================== -->
+    <section id="tab-checklist" class="tab-content hidden space-y-4">
+
+      <!-- 進度總覽卡片 -->
+      <div class="blue-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="font-bold text-stone-800 text-base">行前準備進度</h2>
+            <p class="text-xs text-stone-500" id="checklist-summary">已完成 0 / 0 項</p>
+          </div>
+          <span id="checklist-percent" class="text-2xl font-bold text-cobalt">0%</span>
+        </div>
+        <div class="w-full h-3 bg-orange-100 rounded-full overflow-hidden">
+          <div id="checklist-bar" class="h-full bg-gradient-to-r from-[#F97316] to-[#10B981] transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <!-- 快速新增項目列 -->
+        <form onsubmit="addChecklistItem(event)" class="mt-4 flex flex-col sm:flex-row gap-2">
+          <select id="new-check-cat" class="bg-washi border border-sand rounded-xl px-3 py-2.5 text-xs font-bold text-deepsea focus:outline-none focus:border-cobalt">
+            <option value="證件與金融">💳 證件與金融</option>
+            <option value="網路與電子憑證">📱 網路與憑證</option>
+            <option value="冬季保暖衣物">🧥 冬季保暖衣物</option>
+            <option value="化妝盥洗品">💄 化妝盥洗品</option>
+            <option value="隨身與電子設備">🔌 隨身與設備</option>
+          </select>
+          <div class="flex flex-1 gap-2">
+            <input type="text" id="new-check-text" placeholder="輸入要準備的物品或待辦..." required
+              class="flex-1 bg-washi border border-sand rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cobalt" />
+            <button type="submit" class="bg-cobalt hover:bg-orange-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap shadow-sm shadow-orange-500/20 active:scale-95 transition">
+              新增
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 分類清單容器 -->
+      <div id="checklist-container" class="space-y-4">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+
+    </section>
+
+    <!-- ==================== 第三頁：5日行程表 (Itinerary) ==================== -->
+    <section id="tab-itinerary" class="tab-content hidden space-y-4">
+
+      <!-- 天數切換標籤列 -->
+      <div class="blue-card rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto no-scrollbar" id="day-tabs">
+        <!-- 由 JS 動態渲染 Day 1 ~ Day 5 -->
+      </div>
+
+      <!-- 當日行程標題與新增按鈕 -->
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 id="current-day-title" class="font-bold text-stone-800 text-base">Day 1 (12/21 週一)</h2>
+          <p id="current-day-subtitle" class="text-xs text-stone-500">抵達日本 → 米子 / 境港</p>
+        </div>
+        <button onclick="openItineraryModal()" class="bg-cobalt hover:bg-orange-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-2xl shadow-sm shadow-orange-500/20 active:scale-95 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i> 新增行程
+        </button>
+      </div>
+
+      <!-- 當日時間軸列表 -->
+      <div id="itinerary-list" class="space-y-3">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 底部固定三頁籤導覽列 -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sand shadow-[0_-6px_20px_rgba(234,88,12,0.06)]">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 h-16">
+      <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center justify-center gap-1 text-cobalt font-bold">
+        <i class="fa-solid fa-passport text-lg"></i>
+        <span class="text-[11px]">重要總覽</span>
+      </button>
+      <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium">
+        <i class="fa-solid fa-list-check text-lg"></i>
+        <span class="text-[11px]">準備清單</span>
+      </button>
+      <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium">
+        <i class="fa-solid fa-map-location-dot text-lg"></i>
+        <span class="text-[11px]">5日行程</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 彈窗區 (Modals) ==================== -->
+
+  <!-- 1. 全螢幕檢視截圖彈窗 -->
+  <div id="image-viewer-modal" class="fixed inset-0 z-50 bg-slate-950/95 hidden flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white">
+      <div>
+        <span id="viewer-cat" class="text-[11px] bg-cobalt px-2.5 py-0.5 rounded-full font-bold">分類</span>
+        <h3 id="viewer-title" class="font-bold text-base mt-1">截圖標題</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="viewer-delete-btn" onclick="deleteCurrentImage()" class="p-2.5 rounded-xl bg-rose-600/85 hover:bg-rose-600 text-white text-xs font-medium">
+          <i class="fa-solid fa-trash"></i> 刪除
+        </button>
+        <button onclick="closeImageViewer()" class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-bold px-4">
+          關閉 ✕
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center overflow-auto my-2">
+      <img id="viewer-img" src="" alt="截圖預覽" class="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl" />
+    </div>
+    <p class="text-center text-xs text-blue-200/70">提示：可直接雙指縮放檢視 QR Code 或憑證細節</p>
+  </div>
+
+  <!-- 2. 上傳截圖彈窗 -->
+  <div id="upload-modal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl border border-blue-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-slate-800 text-base">新增離線截圖 / QR Code</h3>
+        <button onclick="closeModal('upload-modal')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleImageUpload(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">選擇圖片或截圖（支援多選）</label>
+          <input type="file" id="upload-file-input" accept="image/*" multiple required
+            class="w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cobalt file:text-white hover:file:bg-blue-600 bg-washi rounded-xl border border-blue-100 p-1.5" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">截圖名稱（多張時自動編號）</label>
+          <input type="text" id="upload-title-input" placeholder="例如：Visit Japan Web 入境 QR Code" required
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">分類標籤</label>
+          <select id="upload-cat-input" class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cobalt">
+            <option value="入境海關">入境海關 (VJW / 護照)</option>
+            <option value="機票交通">機票交通 (虎航 / JR時刻表)</option>
+            <option value="住宿保險">住宿保險 (飯店憑證 / 富邦保單)</option>
+            <option value="其他憑證">其他憑證 (優惠券 / 門票)</option>
+          </select>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('upload-modal')" class="flex-1 py-2.5 rounded-xl bg-washi text-slate-600 text-sm font-bold">取消</button>
+          <button type="submit" id="upload-submit-btn" class="flex-1 py-2.5 rounded-xl bg-cobalt text-white text-sm font-bold shadow-sm">儲存至本機</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 編輯保險與漫遊資訊彈窗 -->
+  <div id="edit-info-modal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl border border-blue-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-slate-800 text-base">編輯保險與漫遊資訊</h3>
+        <button onclick="closeModal('edit-info-modal')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="saveGeneralInfo(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">富邦產險 保單號碼</label>
+          <input type="text" id="input-policy-no" placeholder="輸入電子保單上的保單編號"
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">24小時海外急難救助電話</label>
+          <input type="text" id="input-sos-phone" placeholder="+886-2-2312-1195"
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">保險備註</label>
+          <textarea id="input-insurance-note" rows="2"
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cobalt"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">台灣大哥大漫遊效期備註</label>
+          <input type="text" id="input-roaming-time"
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-cobalt" />
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('edit-info-modal')" class="flex-1 py-2.5 rounded-xl bg-washi text-slate-600 text-sm font-bold">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt text-white text-sm font-bold">儲存更新</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. 新增/編輯網址彈窗 -->
+  <div id="link-modal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl border border-blue-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="link-modal-title" class="font-bold text-slate-800 text-base">新增常用網址</h3>
+        <button onclick="closeModal('link-modal')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="saveLink(event)" class="space-y-3">
+        <input type="hidden" id="link-edit-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">網站名稱</label>
+          <input type="text" id="link-name-input" placeholder="例如：Visit Japan Web 入境申報" required
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">網址 URL</label>
+          <input type="url" id="link-url-input" placeholder="https://..." required
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">簡短說明（選填）</label>
+          <input type="text" id="link-desc-input" placeholder="例如：入境前截圖 QR Code 備用"
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-cobalt" />
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('link-modal')" class="flex-1 py-2.5 rounded-xl bg-washi text-slate-600 text-sm font-bold">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt text-white text-sm font-bold">儲存連結</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. 新增/編輯行程彈窗 -->
+  <div id="itinerary-modal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl border border-blue-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="itin-modal-title" class="font-bold text-slate-800 text-base">新增行程項目</h3>
+        <button onclick="closeModal('itinerary-modal')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="saveItineraryItem(event)" class="space-y-3">
+        <input type="hidden" id="itin-edit-id" />
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">時間 (JP)</label>
+            <input type="text" id="itin-time-input" placeholder="12:00" required
+              class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-cobalt" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">地點 / 活動名稱</label>
+            <input type="text" id="itin-place-input" placeholder="例如：鳥取砂丘" required
+              class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cobalt" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">交通方式與備註</label>
+          <textarea id="itin-note-input" rows="2" placeholder="例如：鳥取站前0號乘車處搭路線巴士，可用ICOCA"
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cobalt"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Google Maps 連結（選填）</label>
+          <input type="url" id="itin-map-input" placeholder="https://maps.google.com/..."
+            class="w-full bg-washi border border-blue-100 rounded-xl px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-cobalt" />
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('itinerary-modal')" class="flex-1 py-2.5 rounded-xl bg-washi text-slate-600 text-sm font-bold">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt text-white text-sm font-bold">儲存行程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. 離線匯出/匯入備份彈窗 -->
+  <div id="backup-modal" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-xl border border-blue-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-800 text-base">離線備份與手機帶著走</h3>
+        <button onclick="closeModal('backup-modal')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="bg-washi p-4 rounded-2xl border border-blue-100 space-y-2.5">
+        <h4 class="font-bold text-sm text-deepsea flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-cobalt"></i> 匯出完整離線 HTML 檔（推薦）
+        </h4>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          將你目前填好的<strong>所有文字、網址、清單、行程與上傳的 QR Code 截圖</strong>打包成一個獨立的 HTML 檔案。存進三星手機後，用 Chrome 或三星瀏覽器開啟，<strong>完全不用網路也能瀏覽所有內容與大圖</strong>！
+        </p>
+        <button onclick="exportStandaloneHTML()" class="w-full py-3 rounded-xl bg-cobalt hover:bg-blue-600 text-white text-sm font-bold shadow-sm shadow-blue-500/20 active:scale-98 transition">
+          下載完整離線手冊 (.html)
+        </button>
+      </div>
+
+      <div class="bg-washi p-4 rounded-2xl border border-blue-100 space-y-2">
+        <h4 class="font-bold text-sm text-deepsea flex items-center gap-1.5">
+          <i class="fa-solid fa-upload text-sky-600"></i> 還原資料（匯入 JSON 備份）
+        </h4>
+        <p class="text-xs text-slate-500">若要在不同裝置間同步資料，可匯出或匯入 JSON 資料檔。</p>
+        <div class="flex gap-2">
+          <button onclick="exportJSONBackup()" class="flex-1 py-2 rounded-xl bg-white border border-blue-100 text-xs font-bold text-slate-700 hover:bg-blue-50">
+            匯出 JSON
+          </button>
+          <label class="flex-1 py-2 rounded-xl bg-white border border-blue-100 text-xs font-bold text-slate-700 hover:bg-blue-50 text-center cursor-pointer">
+            匯入 JSON
+            <input type="file" accept=".json" onchange="importJSONBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示吐司 (Toast) -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900/95 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    提示訊息
+  </div>
+
+  <!-- ==================== 內嵌離線資料種子區 (供單檔匯出還原) ==================== -->
+  <script id="embedded-backup-data" type="application/json">null</script>
+
+  <script>
+    /**
+     * 日本山陰・神戶 5日旅遊隨身手冊
+     * 支援 Google Apps Script 試算表即時同步許願清單 + LocalStorage 離線備援 + IndexedDB 截圖庫
+     */
+
+    // 你的 Google Apps Script 網頁應用程式網址
+    const WISHLIST_API_URL = 'https://script.google.com/macros/s/AKfycbwIF-ykJ4qZig9kgQflDgxSrfGtxs7-fZbOYsKRlWz_Y39-qGMHA1MaGMJ5iG_D8P-r/exec';
+
+    const STORAGE_KEY = 'jp_trip_2026_state_v1';
+    const DB_NAME = 'JPTrip2026VaultDB';
+    const DB_STORE = 'screenshots';
+    let db = null;
+    let currentVaultFilter = 'ALL';
+    let currentViewingImageId = null;
+    let activeDayIndex = 0;
+
+    // 預設初始資料（依使用者實際行程預填）
+    const DEFAULT_STATE = {
+      info: {
+        policyNo: '（請點右上角編輯填入保單號碼）',
+        sosPhone: '+886-2-2312-1195',
+        insuranceNote: '富邦產險國外旅遊綜合險（已投保至 12/26）。含班機延誤4hr快捷理賠、法定傳染病。日本就醫務必索取「診斷書＋醫療收據正本」。',
+        roamingTime: '2026/12/21 11:00 JP ～ 12/26 12:00 JP（台灣時間 10:00 開通，共5日）'
+      },
+      links: [
+        { id: 'l1', name: 'Visit Japan Web (入境審查與海關申報)', url: 'https://www.vjw.digital.go.jp/', desc: '週四填寫完畢後，記得將 QR Code 截圖存入上方保管庫' },
+        { id: 'l2', name: '富邦產險 保戶專區 / 線上理賠', url: 'https://www.fubon.com/insurance/', desc: '可查詢電子保單明細與申請班機延誤快捷理賠' },
+        { id: 'l3', name: 'JR西日本 列車運行情報 (山陰・近畿)', url: 'https://trafficinfo.westjr.co.jp/list.html', desc: '出發與搭車前確認山陰本線、神戶線是否受大雪影響' },
+        { id: 'l4', name: 'Google Maps 日本地圖導航', url: 'https://maps.google.com/', desc: '查詢 JR 班次、鳥取砂丘巴士時刻與走路導航' }
+      ],
+      checklist: [
+        // 證件與金融
+        { id: 'c1', cat: '證件與金融', text: '護照正本（確認效期 6 個月以上，放隨身包）', done: false },
+        { id: 'c2', cat: '證件與金融', text: '外幣 ATM 提領日幣現鈔（建議 3～5 萬日圓，多換幾張千元鈔）', done: false },
+        { id: 'c3', cat: '證件與金融', text: '實體信用卡 2 張（建議 Visa/Mastercard ＋ JCB 備用）', done: false },
+        { id: 'c4', cat: '證件與金融', text: '日本機場 / JR 車站自動售票機購買實體 ICOCA 卡', done: false },
+        // 網路與電子憑證
+        { id: 'c5', cat: '網路與電子憑證', text: '富邦產險國外旅遊綜合險投保（確認保至 12/26）', done: true },
+        { id: 'c6', cat: '網路與電子憑證', text: '台灣大哥大原號漫遊 5 日預約（12/21 11:00 JP 生效）', done: true },
+        { id: 'c7', cat: '網路與電子憑證', text: '全支付帳號確認（日本 PayPay 店家掃碼免手續費）', done: true },
+        { id: 'c8', cat: '網路與電子憑證', text: '三星手機 Samsung Wallet 綁定海外高回饋信用卡', done: false },
+        { id: 'c9', cat: '網路與電子憑證', text: '填寫 Visit Japan Web（週四填完並截圖 QR Code 存本頁）', done: false },
+        { id: 'c10', cat: '網路與電子憑證', text: '電子機票、住宿訂房確認信、電子保單截圖備份', done: false },
+        // 冬季保暖衣物
+        { id: 'c11', cat: '冬季保暖衣物', text: '防風防水厚羽絨外套 / 大衣（山陰海風大、氣溫約 1°C~8°C）', done: false },
+        { id: 'c12', cat: '冬季保暖衣物', text: '洋蔥式內搭（發熱衣 ＋ 毛衣/大學T，方便室內暖氣穿脫）', done: false },
+        { id: 'c13', cat: '冬季保暖衣物', text: '圍巾、毛帽、觸控手套（鳥取砂丘與海邊必備）', done: false },
+        { id: 'c14', cat: '冬季保暖衣物', text: '好走防滑的包鞋 ＋ 厚襪子', done: false },
+        // 化妝盥洗品
+        { id: 'c18', cat: '化妝盥洗品', text: '高保濕乳液 / 護手霜 / 護唇膏（日本冬天與暖氣房超乾）', done: false },
+        { id: 'c19', cat: '化妝盥洗品', text: '卸妝油 / 洗面乳 / 旅行保養組（化妝水、精華霜）', done: false },
+        { id: 'c20', cat: '化妝盥洗品', text: '日常彩妝品 / 隱形眼鏡與保養液', done: false },
+        { id: 'c21', cat: '化妝盥洗品', text: '個人牙刷牙膏 / 梳子 / 髮圈 / 衛生用品', done: false },
+        // 隨身與電子設備
+        { id: 'c15', cat: '隨身與電子設備', text: '行動電源（務必放隨身手提行李，不可託運）＋ 充電線', done: false },
+        { id: 'c16', cat: '隨身與電子設備', text: '個人常備藥（感冒藥、腸胃藥、止痛藥、OK繃）', done: false },
+        { id: 'c17', cat: '隨身與電子設備', text: '暖暖包（手握式或貼式，在鳥取海邊超實用）', done: false }
+      ],
+      wishlist: [],
+      days: [
+        {
+          dayTitle: 'Day 1',
+          dateLabel: '12/21 (一)',
+          subtitle: '抵達日本 → 米子 / 境港',
+          items: [
+            { id: 'i101', time: '11:00', place: '台灣大哥大漫遊自動開通', note: '日本時間 11:00 生效，降落後關閉飛航模式並開啟「數據漫遊」', mapUrl: '' },
+            { id: 'i102', time: '12:00', place: '抵達日本機場・入境通關', note: '開啟上方保管庫出示 Visit Japan Web QR Code；順便於 JR 售票機購買實體 ICOCA', mapUrl: '' },
+            { id: 'i103', time: '14:30', place: '前往米子 / 境港鬼太郎之路', note: '搭乘 JR 境線鬼太郎列車前往境港水木茂大道散步、飯店 Check-in', mapUrl: 'https://maps.google.com/?q=境港駅' }
+          ]
+        },
+        {
+          dayTitle: 'Day 2',
+          dateLabel: '12/22 (二)',
+          subtitle: '鳥取砂丘・白兔神社',
+          items: [
+            { id: 'i201', time: '09:30', place: '米子 → 鳥取站移動', note: '搭乘 JR 山陰本線前往鳥取站，可先寄放行李或確認巴士時刻', mapUrl: 'https://maps.google.com/?q=鳥取駅' },
+            { id: 'i202', time: '11:00', place: '鳥取砂丘・砂之美術館', note: '鳥取站前 0 號巴士站牌搭乘路線巴士（可刷 ICOCA），海風大記得戴圍巾手套', mapUrl: 'https://maps.google.com/?q=鳥取砂丘' },
+            { id: 'i203', time: '15:00', place: '白兔神社・白兔海岸', note: '神話《因幡的白兔》結緣聖地，參拜購買可愛白兔御守', mapUrl: 'https://maps.google.com/?q=白兎神社' }
+          ]
+        },
+        {
+          dayTitle: 'Day 3',
+          dateLabel: '12/23 (三)',
+          subtitle: '由良柯南小鎮一日巡禮',
+          items: [
+            { id: 'i301', time: '10:00', place: '由良站（柯南車站）', note: '注意：由良站為無人小站，上下車記得在站內「ICOCA 感應柱」刷卡', mapUrl: 'https://maps.google.com/?q=由良駅' },
+            { id: 'i302', time: '11:00', place: '青山剛昌故鄉館・柯南之家 米花商店街', note: '沿著柯南大道拍照集章，在白羅咖啡廳享用午餐與買限定周邊', mapUrl: 'https://maps.google.com/?q=青山剛昌ふるさと館' }
+          ]
+        },
+        {
+          dayTitle: 'Day 4',
+          dateLabel: '12/24 (四)',
+          subtitle: '移動至神戶三宮・Center Plaza',
+          items: [
+            { id: 'i401', time: '09:30', place: '山陰地區 → 神戶三宮移動', note: '搭乘特急列車或高速巴士前往神戶三宮，抵達後飯店放行李', mapUrl: 'https://maps.google.com/?q=三ノ宮駅' },
+            { id: 'i402', time: '14:00', place: '神戶三宮 Center Plaza 商店街', note: '逛街採買（支援 Samsung Wallet 感應刷卡與全支付掃 PayPay），晚餐品嚐神戶牛排', mapUrl: 'https://maps.google.com/?q=三宮センタープラザ' }
+          ]
+        },
+        {
+          dayTitle: 'Day 5',
+          dateLabel: '12/25 (五)',
+          subtitle: '神戶市區漫步 → 19:00 搭機返台',
+          items: [
+            { id: 'i501', time: '10:30', place: '神戶北野異人館 / 生田神社 / 最後補貨', note: '退房後寄放行李，把握時間藥妝與伴手禮最後採買', mapUrl: 'https://maps.google.com/?q=生田神社' },
+            { id: 'i502', time: '16:00', place: '前往機場辦理登機手續', note: '建議起飛前 2.5～3 小時抵達機場櫃檯報到與托運行李', mapUrl: '' },
+            { id: 'i503', time: '19:00', place: '19:00 JP 搭機返回台灣', note: '漫遊效期至隔日 12:00、富邦保單至 12/26，全程安心返家', mapUrl: '' }
+          ]
+        }
+      ]
+    };
+
+    let appState = loadState();
+
+    // ==================== 初始化與資料庫設定 ====================
+    window.onload = async function () {
+      try {
+        await initIndexedDB();
+        await checkEmbeddedBackup();
+        renderAll();
+        // 背景向 Google 試算表同步最新許願清單
+        syncWishlistFromCloud(false);
+      } catch (err) {
+        console.error('初始化錯誤:', err);
+        renderAll();
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed.wishlist)) {
+            parsed.wishlist = [];
+          }
+          return parsed;
+        }
+      } catch (e) {
+        console.warn('讀取 LocalStorage 失敗，使用預設值', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('儲存空間已滿，建議刪除部分舊資料');
+      }
+    }
+
+    function initIndexedDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(DB_STORE)) {
+            database.createObjectStore(DB_STORE, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        request.onerror = (e) => reject(e);
+      });
+    }
+
+    async function checkEmbeddedBackup() {
+      const embeddedEl = document.getElementById('embedded-backup-data');
+      if (!embeddedEl) return;
+      try {
+        const raw = embeddedEl.textContent.trim();
+        if (raw && raw !== 'null') {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.state) {
+            appState = parsed.state;
+            saveState();
+          }
+          if (parsed && Array.isArray(parsed.images) && db) {
+            for (const img of parsed.images) {
+              await saveImageToDB(img);
+            }
+          }
+          embeddedEl.textContent = 'null';
+          showToast('已從離線備份檔載入所有資料與截圖！');
+        }
+      } catch (e) {
+        console.warn('解析內嵌備份資料異常', e);
+      }
+    }
+
+    function renderAll() {
+      renderInfo();
+      renderVault();
+      renderLinks();
+      renderWishlist();
+      renderChecklist();
+      renderItinerary();
+    }
+
+    // ==================== 頁籤切換 ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-cobalt', 'font-bold');
+        btn.classList.add('text-stone-400', 'font-medium');
+      });
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.remove('text-stone-400', 'font-medium');
+      activeBtn.classList.add('text-cobalt', 'font-bold');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 第一頁：基本資訊與網址 ====================
+    function renderInfo() {
+      document.getElementById('info-policy-no').textContent = appState.info.policyNo || '未填寫';
+      const sosLink = document.getElementById('info-sos-link');
+      sosLink.textContent = appState.info.sosPhone || '+886-2-2312-1195';
+      sosLink.href = `tel:${(appState.info.sosPhone || '').replace(/[^+\d]/g, '')}`;
+      document.getElementById('info-insurance-note').textContent = appState.info.insuranceNote || '';
+      document.getElementById('info-roaming-time').textContent = `效期：${appState.info.roamingTime || ''}`;
+    }
+
+    function openEditInfoModal() {
+      document.getElementById('input-policy-no').value = appState.info.policyNo === '（請點右上角編輯填入保單號碼）' ? '' : appState.info.policyNo;
+      document.getElementById('input-sos-phone').value = appState.info.sosPhone;
+      document.getElementById('input-insurance-note').value = appState.info.insuranceNote;
+      document.getElementById('input-roaming-time').value = appState.info.roamingTime;
+      openModal('edit-info-modal');
+    }
+
+    function saveGeneralInfo(e) {
+      e.preventDefault();
+      appState.info.policyNo = document.getElementById('input-policy-no').value.trim() || '（請點右上角編輯填入保單號碼）';
+      appState.info.sosPhone = document.getElementById('input-sos-phone').value.trim() || '+886-2-2312-1195';
+      appState.info.insuranceNote = document.getElementById('input-insurance-note').value.trim();
+      appState.info.roamingTime = document.getElementById('input-roaming-time').value.trim();
+      saveState();
+      renderInfo();
+      closeModal('edit-info-modal');
+      showToast('已更新保險與漫遊資訊');
+    }
+
+    function renderLinks() {
+      const container = document.getElementById('links-list');
+      container.innerHTML = '';
+      appState.links.forEach(link => {
+        const div = document.createElement('div');
+        div.className = 'bg-washi rounded-2xl p-3 border border-sand flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 group">
+            <div class="font-bold text-sm text-deepsea group-hover:text-cobalt transition truncate flex items-center gap-1.5">
+              <span>${escapeHTML(link.name)}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-orange-400"></i>
+            </div>
+            ${link.desc ? `<p class="text-xs text-stone-500 mt-0.5 truncate">${escapeHTML(link.desc)}</p>` : ''}
+          </a>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="copyText('${escapeHTML(link.url)}')" class="p-2 text-stone-500 hover:text-cobalt rounded-xl bg-white border border-sand text-xs" title="複製網址">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+            <button onclick="openLinkModal('${link.id}')" class="p-2 text-stone-500 hover:text-cobalt rounded-xl bg-white border border-sand text-xs" title="編輯">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button onclick="deleteLink('${link.id}')" class="p-2 text-stone-400 hover:text-rose-600 rounded-xl bg-white border border-sand text-xs" title="刪除">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function openLinkModal(id = null) {
+      const titleEl = document.getElementById('link-modal-title');
+      if (id) {
+        const target = appState.links.find(l => l.id === id);
+        if (!target) return;
+        titleEl.textContent = '編輯網址';
+        document.getElementById('link-edit-id').value = target.id;
+        document.getElementById('link-name-input').value = target.name;
+        document.getElementById('link-url-input').value = target.url;
+        document.getElementById('link-desc-input').value = target.desc || '';
+      } else {
+        titleEl.textContent = '新增常用網址';
+        document.getElementById('link-edit-id').value = '';
+        document.getElementById('link-name-input').value = '';
+        document.getElementById('link-url-input').value = '';
+        document.getElementById('link-desc-input').value = '';
+      }
+      openModal('link-modal');
+    }
+
+    function saveLink(e) {
+      e.preventDefault();
+      const id = document.getElementById('link-edit-id').value;
+      const name = document.getElementById('link-name-input').value.trim();
+      const url = document.getElementById('link-url-input').value.trim();
+      const desc = document.getElementById('link-desc-input').value.trim();
+
+      if (id) {
+        const idx = appState.links.findIndex(l => l.id === id);
+        if (idx !== -1) appState.links[idx] = { id, name, url, desc };
+      } else {
+        appState.links.push({ id: 'l_' + Date.now(), name, url, desc });
+      }
+      saveState();
+      renderLinks();
+      closeModal('link-modal');
+      showToast('已儲存網址');
+    }
+
+    function deleteLink(id) {
+      appState.links = appState.links.filter(l => l.id !== id);
+      saveState();
+      renderLinks();
+      showToast('已移除該網址');
+    }
+
+    // ==================== 許願清單（Google 試算表雙向同步 + 離線快取） ====================
+    function setWishSyncBadge(status) {
+      const badge = document.getElementById('wish-sync-badge');
+      if (!badge) return;
+      if (status === 'syncing') {
+        badge.textContent = '同步中...';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-medium';
+      } else if (status === 'online') {
+        badge.textContent = '雲端已同步';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium';
+      } else {
+        badge.textContent = '離線快取';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200 font-medium';
+      }
+    }
+
+    // 從 Google 試算表讀取最新清單 (doGet)
+    async function syncWishlistFromCloud(showNotification = false) {
+      const refreshBtn = document.getElementById('wish-refresh-btn');
+      if (refreshBtn) refreshBtn.querySelector('i').classList.add('fa-spin');
+      setWishSyncBadge('syncing');
+
+      try {
+        const res = await fetch(WISHLIST_API_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+
+        if (Array.isArray(rows)) {
+          // 對應試算表欄位：id, wisher, item, note, bought, image
+          appState.wishlist = rows.map(r => ({
+            id: String(r.id || ''),
+            person: String(r.wisher || ''),
+            item: String(r.item || ''),
+            budget: String(r.note || ''),
+            bought: r.bought === true || String(r.bought).toLowerCase() === 'true',
+            image: String(r.image || '')
+          })).reverse(); // 讓最新新增的顯示在最上面
+
+          saveState();
+          renderWishlist();
+          setWishSyncBadge('online');
+          if (showNotification) showToast('已從 Google 試算表更新最新許願清單！');
+        }
+      } catch (err) {
+        console.warn('雲端同步失敗，維持顯示本機離線快取:', err);
+        setWishSyncBadge('offline');
+        if (showNotification) showToast('目前無法連線至雲端，顯示本機離線清單');
+      } finally {
+        if (refreshBtn) refreshBtn.querySelector('i').classList.remove('fa-spin');
+      }
+    }
+
+    function updateWishFileLabel(input) {
+      const label = document.getElementById('wish-file-label');
+      if (input.files && input.files.length > 0) {
+        label.textContent = '已選 1 張圖';
+        label.classList.add('text-cobalt', 'font-bold');
+      } else {
+        label.textContent = '附參考圖';
+        label.classList.remove('text-cobalt', 'font-bold');
+      }
+    }
+
+    // 專用壓縮：將許願參考圖縮小至寬度 450px 以內，確保不超過試算表單一儲存格 50,000 字元限制
+    function compressWishImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_WIDTH = 450;
+            let width = img.width;
+            let height = img.height;
+            if (width > MAX_WIDTH) {
+              height = Math.round((height * MAX_WIDTH) / width);
+              width = MAX_WIDTH;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.68));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 新增許願並寫入 Google 試算表 (doPost action: 'add')
+    async function addWishItem(e) {
+      e.preventDefault();
+      const personInput = document.getElementById('wish-person-input');
+      const itemInput = document.getElementById('wish-item-input');
+      const budgetInput = document.getElementById('wish-budget-input');
+      const fileInput = document.getElementById('wish-file-input');
+      const btn = document.getElementById('wish-submit-btn');
+
+      const person = personInput.value.trim();
+      const item = itemInput.value.trim();
+      const budget = budgetInput.value.trim();
+      if (!person || !item) return;
+
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+      setWishSyncBadge('syncing');
+
+      try {
+        let imageBase64 = '';
+        if (fileInput.files && fileInput.files[0]) {
+          imageBase64 = await compressWishImage(fileInput.files[0]);
+        }
+
+        const newId = 'w_' + Date.now();
+        const newWish = {
+          id: newId,
+          person,
+          item,
+          budget,
+          image: imageBase64,
+          bought: false
+        };
+
+        // 1. 先立即更新畫面與本機快取（體感零延遲）
+        appState.wishlist.unshift(newWish);
+        saveState();
+        renderWishlist();
+
+        personInput.value = '';
+        itemInput.value = '';
+        budgetInput.value = '';
+        fileInput.value = '';
+        updateWishFileLabel(fileInput);
+
+        // 2. 背景寫入 Google 試算表
+        const res = await fetch(WISHLIST_API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'add',
+            id: newId,
+            wisher: person,
+            item: item,
+            note: budget,
+            image: imageBase64
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          setWishSyncBadge('online');
+          showToast(`已登記「${person}」的許願並同步至試算表！`);
+        } else {
+          throw new Error('Write failed');
+        }
+      } catch (err) {
+        console.warn('寫入雲端失敗，已先存於本機:', err);
+        setWishSyncBadge('offline');
+        showToast('已先存於本機（目前無網路，連線後可重新整理）');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ 登記許願';
+      }
+    }
+
+    // 切換「已買到」並同步試算表 (doPost action: 'toggle')
+    async function toggleWishBought(id) {
+      const target = appState.wishlist.find(w => w.id === id);
+      if (!target) return;
+
+      // 先更新前端畫面
+      target.bought = !target.bought;
+      saveState();
+      renderWishlist();
+      setWishSyncBadge('syncing');
+
+      try {
+        const res = await fetch(WISHLIST_API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'toggle',
+            id: id
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          setWishSyncBadge('online');
+        } else {
+          setWishSyncBadge('offline');
+        }
+      } catch (err) {
+        setWishSyncBadge('offline');
+        showToast('離線狀態：已在手機端標記，回飯店有網路再同步');
+      }
+    }
+
+    function openWishImageViewer(id) {
+      const target = appState.wishlist.find(w => w.id === id);
+      if (!target || !target.image) return;
+      currentViewingImageId = null;
+      document.getElementById('viewer-cat').textContent = `許願人：${target.person}`;
+      document.getElementById('viewer-title').textContent = target.item;
+      document.getElementById('viewer-img').src = target.image;
+      const delBtn = document.getElementById('viewer-delete-btn');
+      if (delBtn) delBtn.classList.add('hidden');
+      const modal = document.getElementById('image-viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlist-container');
+      const emptyEl = document.getElementById('wishlist-empty');
+      const summaryEl = document.getElementById('wish-summary');
+      const list = appState.wishlist || [];
+
+      const boughtCount = list.filter(w => w.bought).length;
+      summaryEl.textContent = `已買到 ${boughtCount} / ${list.length} 項・與 Google 試算表即時連線`;
+
+      container.innerHTML = '';
+      if (list.length === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      list.forEach(wish => {
+        const row = document.createElement('div');
+        row.className = `rounded-2xl p-3 border transition flex items-center gap-3 ${
+          wish.bought ? 'bg-emerald-50/50 border-emerald-200/70 opacity-75' : 'bg-washi border-sand'
+        }`;
+
+        const thumbHTML = wish.image
+          ? `<button type="button" onclick="openWishImageViewer('${escapeHTML(wish.id)}')" class="w-12 h-12 rounded-xl overflow-hidden border border-sand shrink-0 relative group" title="點擊放大參考圖">
+               <img src="${wish.image}" alt="${escapeHTML(wish.item)}" class="w-full h-full object-cover" />
+               <span class="absolute bottom-0 inset-x-0 bg-stone-900/75 text-white text-[9px] text-center py-0.5">放大</span>
+             </button>`
+          : '';
+
+        row.innerHTML = `
+          <input type="checkbox" ${wish.bought ? 'checked' : ''} onchange="toggleWishBought('${escapeHTML(wish.id)}')"
+            class="w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0" title="勾選已買到" />
+          ${thumbHTML}
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-orange-100 text-orange-800">${escapeHTML(wish.person)}</span>
+              ${wish.budget ? `<span class="text-[11px] text-stone-500 bg-white px-2 py-0.5 rounded-md border border-sand">${escapeHTML(wish.budget)}</span>` : ''}
+              ${wish.bought ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">已買到</span>` : ''}
+            </div>
+            <p class="text-sm mt-1 leading-snug ${wish.bought ? 'line-through text-stone-400' : 'font-bold text-stone-800'}">
+              ${escapeHTML(wish.item)}
+            </p>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function copyWishlistText() {
+      const list = appState.wishlist || [];
+      let text = '🇯🇵 日本山陰・神戶 許願清單 (12/21-12/25)\n';
+      text += '想買什麼請回覆我「名字 + 商品名稱 + 數量/預算」：\n';
+      text += '--------------------\n';
+      if (list.length === 0) {
+        text += '（目前尚未登記商品，歡迎留言許願！）';
+      } else {
+        list.forEach((w, idx) => {
+          const status = w.bought ? '[✅已買到] ' : '[⬜待買] ';
+          const budgetStr = w.budget ? ` (${w.budget})` : '';
+          text += `${idx + 1}. ${status}[${w.person}] ${w.item}${budgetStr}\n`;
+        });
+      }
+      copyText(text.trim());
+      showToast('已複製許願清單格式，可直接貼到 LINE 群組！');
+    }
+
+    // ==================== 離線截圖與 QR Code 保管庫 (IndexedDB) ====================
+    function getAllImagesFromDB() {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const store = tx.objectStore(DB_STORE);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    function saveImageToDB(item) {
+      return new Promise((resolve, reject) => {
+        if (!db) return reject('No DB');
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        const store = tx.objectStore(DB_STORE);
+        const req = store.put(item);
+        req.onsuccess = () => resolve();
+        req.onerror = (e) => reject(e);
+      });
+    }
+
+    function deleteImageFromDB(id) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        const store = tx.objectStore(DB_STORE);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+      });
+    }
+
+    // 保管庫圖片自動壓縮處理（保持高解析度讓海關掃碼器清晰讀取）
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_WIDTH = 1400;
+            let width = img.width;
+            let height = img.height;
+            if (width > MAX_WIDTH) {
+              height = Math.round((height * MAX_WIDTH) / width);
+              width = MAX_WIDTH;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openUploadModal() {
+      document.getElementById('upload-file-input').value = '';
+      document.getElementById('upload-title-input').value = '';
+      openModal('upload-modal');
+    }
+
+    async function handleImageUpload(e) {
+      e.preventDefault();
+      const files = document.getElementById('upload-file-input').files;
+      const baseTitle = document.getElementById('upload-title-input').value.trim();
+      const category = document.getElementById('upload-cat-input').value;
+      const btn = document.getElementById('upload-submit-btn');
+
+      if (!files || files.length === 0) return;
+      btn.disabled = true;
+      btn.textContent = '處理中...';
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const dataUrl = await compressImageFile(files[i]);
+          const title = files.length > 1 ? `${baseTitle} (${i + 1})` : baseTitle;
+          await saveImageToDB({
+            id: 'img_' + Date.now() + '_' + i,
+            title,
+            category,
+            dataUrl,
+            createdAt: Date.now()
+          });
+        }
+        closeModal('upload-modal');
+        await renderVault();
+        showToast(`成功儲存 ${files.length} 張截圖至離線庫！`);
+      } catch (err) {
+        showToast('圖片儲存失敗，請重試');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '儲存至本機';
+      }
+    }
+
+    function setVaultFilter(cat) {
+      currentVaultFilter = cat;
+      document.querySelectorAll('.vault-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.remove('bg-washi', 'text-stone-600');
+          btn.classList.add('bg-cobalt', 'text-white', 'shadow-xs');
+        } else {
+          btn.classList.remove('bg-cobalt', 'text-white', 'shadow-xs');
+          btn.classList.add('bg-washi', 'text-stone-600');
+        }
+      });
+      renderVault();
+    }
+
+    async function renderVault() {
+      const grid = document.getElementById('vault-grid');
+      const empty = document.getElementById('vault-empty');
+      const images = await getAllImagesFromDB();
+      const filtered = currentVaultFilter === 'ALL'
+        ? images
+        : images.filter(img => img.category === currentVaultFilter);
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.sort((a, b) => b.createdAt - a.createdAt).forEach(img => {
+        const card = document.createElement('div');
+        card.className = 'group relative bg-washi rounded-2xl overflow-hidden border border-sand shadow-xs cursor-pointer active:scale-98 transition';
+        card.onclick = () => openImageViewer(img);
+        card.innerHTML = `
+          <div class="aspect-[4/3] bg-orange-50 overflow-hidden">
+            <img src="${img.dataUrl}" alt="${escapeHTML(img.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
+          </div>
+          <div class="p-2.5">
+            <span class="inline-block text-[10px] px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 font-bold">${escapeHTML(img.category)}</span>
+            <p class="text-xs font-bold text-stone-800 truncate mt-1">${escapeHTML(img.title)}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openImageViewer(img) {
+      currentViewingImageId = img.id;
+      document.getElementById('viewer-cat').textContent = img.category;
+      document.getElementById('viewer-title').textContent = img.title;
+      document.getElementById('viewer-img').src = img.dataUrl;
+      const delBtn = document.getElementById('viewer-delete-btn');
+      if (delBtn) delBtn.classList.remove('hidden');
+      const modal = document.getElementById('image-viewer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImageViewer() {
+      currentViewingImageId = null;
+      const modal = document.getElementById('image-viewer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function deleteCurrentImage() {
+      if (!currentViewingImageId) return;
+      await deleteImageFromDB(currentViewingImageId);
+      closeImageViewer();
+      await renderVault();
+      showToast('已刪除該張截圖');
+    }
+
+    // ==================== 第二頁：行前準備清單 ====================
+    function renderChecklist() {
+      const total = appState.checklist.length;
+      const doneCount = appState.checklist.filter(i => i.done).length;
+      const percent = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+      document.getElementById('checklist-summary').textContent = `已完成 ${doneCount} / ${total} 項`;
+      document.getElementById('checklist-percent').textContent = `${percent}%`;
+      document.getElementById('checklist-bar').style.width = `${percent}%`;
+      const categories = ['證件與金融', '網路與電子憑證', '冬季保暖衣物', '化妝盥洗品', '隨身與電子設備'];
+      const catIcons = {
+        '證件與金融': '💳',
+        '網路與電子憑證': '📱',
+        '冬季保暖衣物': '🧥',
+        '化妝盥洗品': '💄',
+        '隨身與電子設備': '🔌'
+      };
+
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const items = appState.checklist.filter(i => i.cat === cat);
+        const card = document.createElement('div');
+        card.className = 'blue-card rounded-3xl p-4 sm:p-5';
+
+        const catDone = items.filter(i => i.done).length;
+        let itemsHTML = items.map(item => `
+          <div class="flex items-start justify-between gap-2 py-2.5 border-b border-orange-50 last:border-0">
+            <label class="flex items-start gap-3 flex-1 cursor-pointer select-none">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
+                class="mt-0.5 w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0" />
+              <span class="text-sm leading-snug ${item.done ? 'line-through text-stone-400' : 'text-stone-800 font-medium'}">
+                ${escapeHTML(item.text)}
+              </span>
+            </label>
+            <button onclick="deleteChecklistItem('${item.id}')" class="p-1.5 text-stone-300 hover:text-rose-500 text-xs shrink-0" title="刪除項目">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        `).join('');
+
+        if (items.length === 0) {
+          itemsHTML = `<p class="text-xs text-stone-400 py-2">此分類目前無項目</p>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-stone-800 text-sm">${catIcons[cat] || '📌'} ${cat}</h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${catDone === items.length && items.length > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-washi text-stone-500'}">
+              ${catDone}/${items.length}
+            </span>
+          </div>
+          <div>${itemsHTML}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addChecklistItem(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-check-cat').value;
+      const input = document.getElementById('new-check-text');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appState.checklist.push({
+        id: 'c_' + Date.now(),
+        cat,
+        text,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      renderChecklist();
+      showToast('已加入準備清單');
+    }
+
+    function toggleChecklistItem(id) {
+      const item = appState.checklist.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderChecklist();
+      }
+    }
+
+    function deleteChecklistItem(id) {
+      appState.checklist = appState.checklist.filter(i => i.id !== id);
+      saveState();
+      renderChecklist();
+    }
+
+    // ==================== 第三頁：5日行程表 ====================
+    function renderItinerary() {
+      const tabsContainer = document.getElementById('day-tabs');
+      tabsContainer.innerHTML = '';
+
+      appState.days.forEach((day, idx) => {
+        const isActive = idx === activeDayIndex;
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          activeDayIndex = idx;
+          renderItinerary();
+        };
+        btn.className = `flex-1 min-w-[68px] py-2 px-2 rounded-xl text-center transition ${
+          isActive
+            ? 'bg-cobalt text-white font-bold shadow-sm shadow-orange-500/25'
+            : 'bg-transparent text-stone-600 hover:bg-washi font-medium'
+        }`;
+        btn.innerHTML = `
+          <div class="text-xs">${day.dayTitle}</div>
+          <div class="text-[10px] ${isActive ? 'text-orange-100' : 'text-stone-400'}">${day.dateLabel}</div>
+        `;
+        tabsContainer.appendChild(btn);
+      });
+
+      const currentDay = appState.days[activeDayIndex];
+      document.getElementById('current-day-title').textContent = `${currentDay.dayTitle} (${currentDay.dateLabel})`;
+      document.getElementById('current-day-subtitle').textContent = currentDay.subtitle;
+
+      const listContainer = document.getElementById('itinerary-list');
+      listContainer.innerHTML = '';
+
+      if (currentDay.items.length === 0) {
+        listContainer.innerHTML = `
+          <div class="blue-card rounded-3xl p-8 text-center border-dashed border-blue-200">
+            <p class="text-sm text-slate-500">這一天還沒有安排行程</p>
+            <button onclick="openItineraryModal()" class="mt-3 text-xs font-bold text-cobalt underline">+ 新增第一個行程</button>
+          </div>
+        `;
+        return;
+      }
+
+      currentDay.items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'blue-card rounded-3xl p-4 relative flex gap-3.5';
+        card.innerHTML = `
+          <div class="flex flex-col items-center shrink-0">
+            <span class="font-mono text-xs font-bold bg-cobalt text-white px-2.5 py-1 rounded-xl shadow-xs shadow-orange-500/20">${escapeHTML(item.time)}</span>
+            <div class="w-0.5 flex-1 bg-orange-200 my-1.5"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-stone-800 text-sm leading-snug">${escapeHTML(item.place)}</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                ${index > 0 ? `<button onclick="moveItineraryItem(${index}, -1)" class="p-1.5 text-stone-400 hover:text-cobalt text-xs" title="上移"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
+                ${index < currentDay.items.length - 1 ? `<button onclick="moveItineraryItem(${index}, 1)" class="p-1.5 text-stone-400 hover:text-cobalt text-xs" title="下移"><i class="fa-solid fa-arrow-down"></i></button>` : ''}
+                <button onclick="openItineraryModal('${item.id}')" class="p-1.5 text-stone-400 hover:text-cobalt text-xs" title="編輯"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteItineraryItem('${item.id}')" class="p-1.5 text-stone-400 hover:text-rose-600 text-xs" title="刪除"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            ${item.note ? `<p class="text-xs text-stone-600 mt-1.5 leading-relaxed bg-washi p-2.5 rounded-2xl border border-sand">${escapeHTML(item.note)}</p>` : ''}
+            ${item.mapUrl ? `
+              <a href="${escapeHTML(item.mapUrl)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-cobalt hover:underline">
+                <i class="fa-solid fa-location-dot"></i> 開啟 Google Maps 導航
+              </a>
+            ` : ''}
+          </div>
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+
+    function openItineraryModal(id = null) {
+      const titleEl = document.getElementById('itin-modal-title');
+      if (id) {
+        const target = appState.days[activeDayIndex].items.find(i => i.id === id);
+        if (!target) return;
+        titleEl.textContent = '編輯行程項目';
+        document.getElementById('itin-edit-id').value = target.id;
+        document.getElementById('itin-time-input').value = target.time;
+        document.getElementById('itin-place-input').value = target.place;
+        document.getElementById('itin-note-input').value = target.note || '';
+        document.getElementById('itin-map-input').value = target.mapUrl || '';
+      } else {
+        titleEl.textContent = `新增 ${appState.days[activeDayIndex].dayTitle} 行程`;
+        document.getElementById('itin-edit-id').value = '';
+        document.getElementById('itin-time-input').value = '';
+        document.getElementById('itin-place-input').value = '';
+        document.getElementById('itin-note-input').value = '';
+        document.getElementById('itin-map-input').value = '';
+      }
+      openModal('itinerary-modal');
+    }
+
+    function saveItineraryItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('itin-edit-id').value;
+      const time = document.getElementById('itin-time-input').value.trim();
+      const place = document.getElementById('itin-place-input').value.trim();
+      const note = document.getElementById('itin-note-input').value.trim();
+      const mapUrl = document.getElementById('itin-map-input').value.trim();
+
+      const items = appState.days[activeDayIndex].items;
+      if (id) {
+        const idx = items.findIndex(i => i.id === id);
+        if (idx !== -1) items[idx] = { id, time, place, note, mapUrl };
+      } else {
+        items.push({ id: 'itin_' + Date.now(), time, place, note, mapUrl });
+      }
+      saveState();
+      renderItinerary();
+      closeModal('itinerary-modal');
+      showToast('行程已儲存');
+    }
+
+    function deleteItineraryItem(id) {
+      appState.days[activeDayIndex].items = appState.days[activeDayIndex].items.filter(i => i.id !== id);
+      saveState();
+      renderItinerary();
+      showToast('已刪除該行程');
+    }
+
+    function moveItineraryItem(index, direction) {
+      const items = appState.days[activeDayIndex].items;
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= items.length) return;
+      const temp = items[index];
+      items[index] = items[targetIndex];
+      items[targetIndex] = temp;
+      saveState();
+      renderItinerary();
+    }
+
+    // ==================== 離線匯出與備份機制 ====================
+    function openBackupModal() {
+      openModal('backup-modal');
+    }
+
+    async function exportStandaloneHTML() {
+      showToast('正在打包所有資料與截圖，請稍候...');
+      const images = await getAllImagesFromDB();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        state: appState,
+        images: images
+      };
+
+      const docClone = document.documentElement.cloneNode(true);
+      const dataScript = docClone.querySelector('#embedded-backup-data');
+      if (dataScript) {
+        dataScript.textContent = JSON.stringify(payload);
+      }
+
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `日本山陰神戶5日隨身手冊_離線版_${new Date().toISOString().slice(0, 10)}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      closeModal('backup-modal');
+      showToast('完整離線手冊已下載！傳到手機即可離線開啟');
+    }
+
+    async function exportJSONBackup() {
+      const images = await getAllImagesFromDB();
+      const payload = { state: appState, images };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `japan-trip-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON 備份檔');
+    }
+
+    function importJSONBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          if (parsed.state) {
+            appState = parsed.state;
+            saveState();
+          }
+          if (Array.isArray(parsed.images)) {
+            for (const img of parsed.images) {
+              await saveImageToDB(img);
+            }
+          }
+          renderAll();
+          closeModal('backup-modal');
+          showToast('成功還原備份資料與截圖！');
+        } catch (err) {
+          showToast('備份檔格式錯誤，無法匯入');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== 通用工具函式 ====================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function copyText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('已複製網址到剪貼簿');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
